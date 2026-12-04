@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas &amp; Astro — World &amp; Space quiz</title>
+<meta name="description" content="Atlas & Astro — a geography and astronomy quiz with a real 3D globe and 3D planets. Countries, capitals, seas, planets and moons.">
+<meta property="og:title" content="Atlas & Astro: World & Space">
+<meta property="og:description" content="Learn the world and space: countries, capitals, planets and moons on a 3D globe.">
+<meta property="og:image" content="img/banner.png">
+<link rel="icon" type="image/png" href="img/icon.png">
+<style>
+  :root { --bg:#0b1426; --card:#13213b; --line:#22324f; --text:#e9eef7; --muted:#a9b6cc;
+          --gold:#f2bf40; --green:#5cbd73; --blue:#5c9ee6; --purple:#9e7adb; --link:#8fc1ff; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--link); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 16px; }
+
+  /* top bar */
+  .bar { position:sticky; top:0; z-index:5; background:rgba(11,20,38,.92); backdrop-filter:blur(6px);
+         border-bottom:1px solid var(--line); }
+  .bar .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--text); text-decoration:none; }
+  .brand img { width:32px; height:32px; border-radius:8px; }
+  .langs { display:flex; gap:6px; }
+  .langs button { background:none; color:var(--muted); border:1px solid #33476b; border-radius:999px;
+                  padding:4px 11px; font:inherit; font-size:14px; cursor:pointer; }
+  .langs button[aria-pressed="true"] { color:var(--bg); background:var(--gold); border-color:var(--gold); font-weight:600; }
+
+  /* hero */
+  .hero { padding:40px 0 24px; text-align:center; }
+  .hero .icon { width:112px; height:112px; border-radius:26px; box-shadow:0 10px 40px rgba(0,0,0,.45); }
+  .hero h1 { margin:18px 0 4px; font-size:clamp(30px,6vw,46px); line-height:1.1; letter-spacing:-.5px; }
+  .hero h1 .a { color:var(--green); } .hero h1 .amp { color:var(--gold); } .hero h1 .s { color:var(--purple); }
+  .tag { color:var(--muted); font-size:clamp(16px,2.6vw,19px); margin:6px auto 22px; max-width:620px; }
+  .cta { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:12px; font-weight:600; text-decoration:none; }
+  .btn.primary { background:var(--gold); color:#1a1300; }
+  .btn.ghost { border:1px solid #33476b; color:var(--text); }
+  .btn.ghost:hover { border-color:var(--gold); }
+  .soon { margin-top:12px; color:var(--muted); font-size:14px; }
+  .banner { display:block; width:100%; max-width:960px; margin:28px auto 0; border-radius:18px; border:1px solid var(--line); }
+
+  /* features */
+  h2 { font-size:26px; margin:48px 0 16px; }
+  .grid { display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:640px) { .grid { grid-template-columns:1fr 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .card h3 { margin:0 0 8px; font-size:19px; }
+  .card ul { margin:0; padding-left:18px; color:#d3dceb; }
+  .card li { margin:4px 0; }
+  .c-atlas { border-top:4px solid var(--green); } .c-atlas h3 { color:var(--green); }
+  .c-astro { border-top:4px solid var(--purple); } .c-astro h3 { color:var(--purple); }
+  .c-chal  { border-top:4px solid var(--blue); }  .c-chal h3  { color:var(--blue); }
+  .c-prog  { border-top:4px solid var(--gold); }  .c-prog h3  { color:var(--gold); }
+
+  /* testers */
+  .test { background:linear-gradient(135deg,#17284a,#13213b); border:1px solid #2c4270; border-radius:18px; padding:24px; }
+  .test ol { padding-left:20px; margin:10px 0 18px; }
+  .test li { margin:6px 0; }
+
+  .note { color:var(--muted); font-size:14px; }
+  footer { border-top:1px solid var(--line); margin-top:56px; padding:24px 0 40px; color:var(--muted); font-size:14px; }
+  footer .links { display:flex; flex-wrap:wrap; gap:6px 18px; margin-bottom:8px; }
+
+  [data-l] { display:none; }
+  html[lang="en"] [data-l="en"], html[lang="uk"] [data-l="uk"], html[lang="pl"] [data-l="pl"] { display:revert; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.png" alt="">Atlas &amp; Astro</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-set="en">EN</button><button data-set="uk">UA</button><button data-set="pl">PL</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="hero">
+    <img class="icon" src="img/icon.png" alt="Atlas & Astro icon">
+    <h1><span class="a">Atlas</span> <span class="amp">&amp;</span> <span class="s">Astro</span></h1>
+    <p class="tag" data-l="en">Learn the world and space: countries, capitals, seas, planets and moons — on a real 3D globe and with 3D planets.</p>
+    <p class="tag" data-l="uk">Вивчай світ і космос: країни, столиці, моря, планети й супутники — на справжньому 3D-глобусі та з 3D-планетами.</p>
+    <p class="tag" data-l="pl">Poznaj świat i kosmos: kraje, stolice, morza, planety i księżyce — na prawdziwym globusie 3D i z planetami 3D.</p>
+
+    <div class="cta">
+      <a class="btn primary" href="#testers">
+        <span data-l="en">Become a tester</span><span data-l="uk">Стати тестувальником</span><span data-l="pl">Zostań testerem</span>
+      </a>
+      <a class="btn ghost" href="#features">
+        <span data-l="en">What's inside</span><span data-l="uk">Що в грі</span><span data-l="pl">Co jest w grze</span>
+      </a>
+    </div>
+    <p class="soon">
+      <span data-l="en">Android · coming soon to Google Play</span>
+      <span data-l="uk">Android · незабаром у Google Play</span>
+      <span data-l="pl">Android · wkrótce w Google Play</span>
+    </p>
+    <img class="banner" src="img/banner.png" alt="Earth, Saturn and Mars — Atlas & Astro">
+  </section>
+
+  <section id="features">
+    <h2><span data-l="en">What's inside</span><span data-l="uk">Що в грі</span><span data-l="pl">Co jest w grze</span></h2>
+    <div class="grid">
+      <div class="card c-atlas">
+        <h3><span data-l="en">Atlas — geography</span><span data-l="uk">Atlas — географія</span><span data-l="pl">Atlas — geografia</span></h3>
+        <ul data-l="en">
+          <li>Countries, capitals and continents on a rotating 3D globe</li>
+          <li>Oceans, seas, gulfs, straits, lakes, rivers and canals</li>
+          <li>Learn with hints first, then play level by level</li>
+          <li>Score 80% to pass — or review your mistakes and retry</li>
+        </ul>
+        <ul data-l="uk">
+          <li>Країни, столиці й материки на 3D-глобусі, що обертається</li>
+          <li>Океани, моря, затоки, протоки, озера, річки й канали</li>
+          <li>Спершу навчання з підказками, потім гра за рівнями</li>
+          <li>Набери 80%, щоб пройти, — або повтори помилки і спробуй ще</li>
+        </ul>
+        <ul data-l="pl">
+          <li>Kraje, stolice i kontynenty na obracającym się globusie 3D</li>
+          <li>Oceany, morza, zatoki, cieśniny, jeziora, rzeki i kanały</li>
+          <li>Najpierw nauka z podpowiedziami, potem gra poziomami</li>
+          <li>Zdobądź 80%, by przejść — albo powtórz błędy i spróbuj znowu</li>
+        </ul>
+      </div>
+
+      <div class="card c-astro">
+        <h3><span data-l="en">Astro — astronomy</span><span data-l="uk">Astro — астрономія</span><span data-l="pl">Astro — astronomia</span></h3>
+        <ul data-l="en">
+          <li>Solar System planets in a 3D simulation — sizes and distances scaled down proportionally</li>
+          <li>Moons, dwarf planets, asteroids and comets</li>
+          <li>Mini-games: guess the planet, whose moon is it, put planets in order</li>
+        </ul>
+        <ul data-l="uk">
+          <li>Планети Сонячної системи у 3D-симуляції — розміри й відстані пропорційно зменшено</li>
+          <li>Супутники, карликові планети, астероїди й комети</li>
+          <li>Міні-ігри: вгадай планету, чий це супутник, розстав планети по порядку</li>
+        </ul>
+        <ul data-l="pl">
+          <li>Planety Układu Słonecznego w symulacji 3D — rozmiary i odległości proporcjonalnie pomniejszone</li>
+          <li>Księżyce, planety karłowate, planetoidy i komety</li>
+          <li>Minigry: zgadnij planetę, czyj to księżyc, ułóż planety po kolei</li>
+        </ul>
+      </div>
+
+      <div class="card c-chal">
+        <h3><span data-l="en">Challenges</span><span data-l="uk">Змагання</span><span data-l="pl">Wyzwania</span></h3>
+        <ul data-l="en">
+          <li>Daily challenge — the same 10 questions for everyone</li>
+          <li>Leaderboards: today, this week, all time</li>
+          <li>Play with 2–4 friends over Wi-Fi or online</li>
+        </ul>
+        <ul data-l="uk">
+          <li>Виклик дня — однакові 10 питань для всіх</li>
+          <li>Таблиці лідерів: сьогодні, тиждень, весь час</li>
+          <li>Гра з 2–4 друзями по Wi-Fi або онлайн</li>
+        </ul>
+        <ul data-l="pl">
+          <li>Wyzwanie dnia — te same 10 pytań dla wszystkich</li>
+          <li>Rankingi: dziś, w tym tygodniu, wszech czasów</li>
+          <li>Gra z 2–4 znajomymi przez Wi-Fi lub online</li>
+        </ul>
+      </div>
+
+      <div class="card c-prog">
+        <h3><span data-l="en">Progress</span><span data-l="uk">Прогрес</span><span data-l="pl">Postępy</span></h3>
+        <ul data-l="en">
+          <li>Points, silver and gold coins, gifts</li>
+          <li>Ranks from beginner to professor</li>
+          <li>No account needed — just pick a player name</li>
+        </ul>
+        <ul data-l="uk">
+          <li>Бали, срібні й золоті монети, подарунки</li>
+          <li>Статуси від новачка до професора</li>
+          <li>Без реєстрації — лише ім'я гравця</li>
+        </ul>
+        <ul data-l="pl">
+          <li>Punkty, srebrne i złote monety, prezenty</li>
+          <li>Rangi od nowicjusza do profesora</li>
+          <li>Bez konta — wystarczy nazwa gracza</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="testers">
+    <h2><span data-l="en">Become a tester</span><span data-l="uk">Стань тестувальником</span><span data-l="pl">Zostań testerem</span></h2>
+    <div class="test">
+      <div data-l="en">
+        <p>The game is in closed testing on Google Play. Help us launch — it takes two minutes:</p>
+        <ol>
+          <li>Join the Google Group with the Google account you use on your Android phone.</li>
+          <li>Open the testing link and tap <b>Become a tester</b>.</li>
+          <li>Install the game from Google Play and keep it installed for 14 days. Feedback is welcome!</li>
+        </ol>
+      </div>
+      <div data-l="uk">
+        <p>Гра проходить закрите тестування в Google Play. Допоможи з запуском — це дві хвилини:</p>
+        <ol>
+          <li>Приєднайся до Google-групи з того Google-акаунта, що на твоєму Android-телефоні.</li>
+          <li>Відкрий посилання на тестування і натисни <b>Стати тестувальником</b>.</li>
+          <li>Встанови гру з Google Play і не видаляй її 14 днів. Будемо раді відгукам!</li>
+        </ol>
+      </div>
+      <div data-l="pl">
+        <p>Gra jest w zamkniętych testach w Google Play. Pomóż w starcie — to dwie minuty:</p>
+        <ol>
+          <li>Dołącz do grupy Google z konta Google, którego używasz na telefonie z Androidem.</li>
+          <li>Otwórz link do testów i kliknij <b>Zostań testerem</b>.</li>
+          <li>Zainstaluj grę z Google Play i nie odinstalowuj jej przez 14 dni. Czekamy na opinie!</li>
+        </ol>
+      </div>
+      <div class="cta" style="justify-content:flex-start">
+        <a class="btn primary" href="https://groups.google.com/g/atlas-astro-testers" target="_blank" rel="noopener">
+          1 · <span data-l="en">Join the group</span><span data-l="uk">Приєднатися до групи</span><span data-l="pl">Dołącz do grupy</span>
+        </a>
+        <a class="btn ghost" href="https://play.google.com/apps/testing/com.volodymyr.atlasastro" target="_blank" rel="noopener">
+          2 · <span data-l="en">Testing link</span><span data-l="uk">Посилання на тест</span><span data-l="pl">Link do testów</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2><span data-l="en">Contact</span><span data-l="uk">Контакт</span><span data-l="pl">Kontakt</span></h2>
+    <p>
+      <span data-l="en">Questions, bugs or ideas? Write to</span>
+      <span data-l="uk">Питання, помилки чи ідеї? Пиши на</span>
+      <span data-l="pl">Pytania, błędy lub pomysły? Napisz na</span>
+      <a href="mailto:ideolith@gmail.com">ideolith@gmail.com</a>
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy.html"><span data-l="en">Privacy Policy</span><span data-l="uk">Політика конфіденційності</span><span data-l="pl">Polityka prywatności</span></a>
+      <a href="terms.html"><span data-l="en">Terms of Use</span><span data-l="uk">Умови використання</span><span data-l="pl">Warunki korzystania</span></a>
+      <a href="privacy.html#delete"><span data-l="en">Delete my data</span><span data-l="uk">Видалити мої дані</span><span data-l="pl">Usuń moje dane</span></a>
+    </div>
+    © 2026 Ideolith · Volodymyr Turko ·
+    <span data-l="en">Map data: Natural Earth (public domain)</span>
+    <span data-l="uk">Дані карт: Natural Earth (суспільне надбання)</span>
+    <span data-l="pl">Dane map: Natural Earth (domena publiczna)</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var supported = ["en", "uk", "pl"];
+  function pick() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (supported.indexOf(q) >= 0) return q;
+    try { var s = localStorage.getItem("aa_lang"); if (supported.indexOf(s) >= 0) return s; } catch (e) {}
+    var n = (navigator.language || "en").slice(0, 2).toLowerCase();
+    return supported.indexOf(n) >= 0 ? n : "en";
+  }
+  function set(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll(".langs button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.set === l ? "true" : "false");
+    });
+    try { localStorage.setItem("aa_lang", l); } catch (e) {}
+  }
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { set(b.dataset.set); });
+  });
+  set(pick());
+})();
+</script>
+</body>
+</html>
