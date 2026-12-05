@@ -69,13 +69,14 @@
 
 
   .social { display:grid; grid-template-columns:1fr; gap:12px; }
-  @media (min-width:640px) { .social { grid-template-columns:repeat(3,1fr); } }
+  @media (min-width:640px) { .social { grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:900px) { .social { grid-template-columns:repeat(4,1fr); } }
   .soc { display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:14px; background:var(--card); border:1px solid var(--line); color:var(--text); text-decoration:none; transition:border-color .15s, transform .15s; }
   .soc:hover { transform:translateY(-2px); }
   .soc svg { width:40px; height:40px; flex:none; }
   .soc b { display:block; font-size:16px; }
   .soc small { display:block; color:var(--muted); font-size:13px; line-height:1.35; }
-  .soc.dc:hover { border-color:#7b8cf5; } .soc.yt:hover { border-color:#e46a6a; } .soc.tt:hover { border-color:#5fd6d0; }
+  .soc.dc:hover { border-color:#7b8cf5; } .soc.yt:hover { border-color:#e46a6a; } .soc.tt:hover { border-color:#5fd6d0; } .soc.fb:hover { border-color:#1877f2; }
 
   .mailbox { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
   .addr { display:flex; align-items:center; gap:8px; background:#0e1a31; border:1px solid var(--line2); border-radius:12px; padding:6px 6px 6px 14px; }
@@ -253,7 +254,7 @@
   <section id="community">
     <h2><span data-l="en">Join the community</span><span data-l="uk">Долучайся до спільноти</span><span data-l="pl">Dołącz do społeczności</span></h2>
     <p class="note" style="margin:-6px 0 14px"><span data-l="en">Prefer Discord? You can also sign up for testing there — just say hi in the server.</span><span data-l="uk">Зручніше в Discord? Там теж можна записатися в тестувальники — просто напиши на сервері.</span><span data-l="pl">Wolisz Discord? Tam też możesz zapisać się do testów — po prostu napisz na serwerze.</span></p>
-    <div class="social"><a class="soc dc" href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#5865f2"/><path d="M11 14h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4h-4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="16" cy="20.5" r="1.7" fill="#5865f2"/><circle cx="24" cy="20.5" r="1.7" fill="#5865f2"/></svg><span><b>Discord</b><small><span data-l="en">Chat, feedback, find other testers</span><span data-l="uk">Спілкування, відгуки, інші тестувальники</span><span data-l="pl">Rozmowy, opinie, inni testerzy</span></small></span></a><a class="soc yt" href="https://www.youtube.com/@PlayAtlasAndAstro" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#e53935"/><path d="M16 13l12 7-12 7z" fill="#fff"/></svg><span><b>YouTube</b><small><span data-l="en">Devlogs, trailers and shorts</span><span data-l="uk">Девлоги, трейлери й шортси</span><span data-l="pl">Devlogi, zwiastuny i shorty</span></small></span></a><a class="soc tt" href="https://www.tiktok.com/@playatlasandastro" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#111"/><path d="M22 11v13.5a4 4 0 1 1-4-4" fill="none" stroke="#5fd6d0" stroke-width="3" stroke-linecap="round"/><path d="M22 11c.5 3 2.5 5 5.5 5.3" fill="none" stroke="#ff4f7b" stroke-width="3" stroke-linecap="round"/></svg><span><b>TikTok</b><small><span data-l="en">Quick quizzes and game clips</span><span data-l="uk">Швидкі вікторини й кліпи з гри</span><span data-l="pl">Szybkie quizy i klipy z gry</span></small></span></a></div>
+    <div class="social"><a class="soc dc" href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#5865f2"/><path d="M11 14h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4h-4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="16" cy="20.5" r="1.7" fill="#5865f2"/><circle cx="24" cy="20.5" r="1.7" fill="#5865f2"/></svg><span><b>Discord</b><small><span data-l="en">Chat, feedback, find other testers</span><span data-l="uk">Спілкування, відгуки, інші тестувальники</span><span data-l="pl">Rozmowy, opinie, inni testerzy</span></small></span></a><a class="soc yt" href="https://www.youtube.com/@PlayAtlasAndAstro" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#e53935"/><path d="M16 13l12 7-12 7z" fill="#fff"/></svg><span><b>YouTube</b><small><span data-l="en">Devlogs, trailers and shorts</span><span data-l="uk">Девлоги, трейлери й шортси</span><span data-l="pl">Devlogi, zwiastuny i shorty</span></small></span></a><a class="soc fb" href="https://www.facebook.com/profile.php?id=61596840257090" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#1877f2"/><path d="M22.5 33V21.5h3.6l.6-4.3h-4.2v-2.7c0-1.2.4-2.1 2.1-2.1h2.2V8.6c-.4-.1-1.7-.2-3.2-.2-3.2 0-5.3 1.9-5.3 5.5v3.3h-3.6v4.3h3.6V33z" fill="#fff"/></svg><span><b>Facebook</b><small><span data-l="en">News, updates and tester calls</span><span data-l="uk">Новини, оновлення й набір тестувальників</span><span data-l="pl">Nowości, aktualizacje i nabór testerów</span></small></span></a><a class="soc tt" href="https://www.tiktok.com/@playatlasandastro" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#111"/><path d="M22 11v13.5a4 4 0 1 1-4-4" fill="none" stroke="#5fd6d0" stroke-width="3" stroke-linecap="round"/><path d="M22 11c.5 3 2.5 5 5.5 5.3" fill="none" stroke="#ff4f7b" stroke-width="3" stroke-linecap="round"/></svg><span><b>TikTok</b><small><span data-l="en">Quick quizzes and game clips</span><span data-l="uk">Швидкі вікторини й кліпи з гри</span><span data-l="pl">Szybkie quizy i klipy z gry</span></small></span></a></div>
   </section>
 
   <section id="contact">
@@ -271,6 +272,7 @@
       <a href="terms.html"><span data-l="en">Terms of Use</span><span data-l="uk">Умови використання</span><span data-l="pl">Warunki korzystania</span></a>
       <a href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener">Discord</a>
       <a href="https://www.youtube.com/@PlayAtlasAndAstro" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/profile.php?id=61596840257090" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.tiktok.com/@playatlasandastro" target="_blank" rel="noopener">TikTok</a>
       <a href="privacy.html#delete"><span data-l="en">Delete my data</span><span data-l="uk">Видалити мої дані</span><span data-l="pl">Usuń moje dane</span></a>
     </div>
