@@ -7,7 +7,7 @@
 <meta name="description" content="Atlas & Astro — a geography and astronomy quiz with a real 3D globe and 3D planets. Countries, capitals, seas, planets and moons.">
 <meta property="og:title" content="Atlas & Astro: World & Space">
 <meta property="og:description" content="Learn the world and space: countries, capitals, planets and moons on a 3D globe.">
-<meta property="og:image" content="img/banner.png">
+<meta property="og:image" content="img/banner.jpg">
 <link rel="icon" type="image/png" href="img/icon.png">
 <style>
   :root { --bg:#0b1426; --card:#13213b; --line:#22324f; --text:#e9eef7; --muted:#a9b6cc;
@@ -25,6 +25,11 @@
   .bar .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; }
   .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--text); text-decoration:none; }
   .brand img { width:32px; height:32px; border-radius:8px; }
+  .crumbs { display:flex; align-items:center; gap:10px; min-width:0; }
+  .studio { color:var(--muted); text-decoration:none; font-weight:600; letter-spacing:.3px; }
+  .studio:hover { color:var(--gold); }
+  .sep { color:#33476b; }
+  @media (max-width:420px){ .brand .nm { display:none; } }
   .langs { display:flex; gap:6px; }
   .langs button { background:none; color:var(--muted); border:1px solid #33476b; border-radius:999px;
                   padding:4px 11px; font:inherit; font-size:14px; cursor:pointer; }
@@ -62,6 +67,22 @@
   .test ol { padding-left:20px; margin:10px 0 18px; }
   .test li { margin:6px 0; }
 
+
+  .social { display:grid; grid-template-columns:1fr; gap:12px; }
+  @media (min-width:640px) { .social { grid-template-columns:repeat(3,1fr); } }
+  .soc { display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:14px; background:var(--card); border:1px solid var(--line); color:var(--text); text-decoration:none; transition:border-color .15s, transform .15s; }
+  .soc:hover { transform:translateY(-2px); }
+  .soc svg { width:40px; height:40px; flex:none; }
+  .soc b { display:block; font-size:16px; }
+  .soc small { display:block; color:var(--muted); font-size:13px; line-height:1.35; }
+  .soc.dc:hover { border-color:#7b8cf5; } .soc.yt:hover { border-color:#e46a6a; } .soc.tt:hover { border-color:#5fd6d0; }
+
+  .mailbox { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .addr { display:flex; align-items:center; gap:8px; background:#0e1a31; border:1px solid var(--line2); border-radius:12px; padding:6px 6px 6px 14px; }
+  .addr code { font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text); user-select:all; }
+  .copy { font:inherit; font-size:14px; font-weight:600; border:none; border-radius:9px; padding:7px 12px; cursor:pointer; background:var(--gold); color:#1a1300; min-width:104px; }
+  .copy.ok { background:var(--green); color:#0b1426; }
+  .mailbox .btn { padding:10px 16px; }
   .note { color:var(--muted); font-size:14px; }
   footer { border-top:1px solid var(--line); margin-top:56px; padding:24px 0 40px; color:var(--muted); font-size:14px; }
   footer .links { display:flex; flex-wrap:wrap; gap:6px 18px; margin-bottom:8px; }
@@ -74,7 +95,7 @@
 
 <div class="bar">
   <div class="wrap">
-    <a class="brand" href="#"><img src="img/icon.png" alt="">Atlas &amp; Astro</a>
+    <div class="crumbs"><a class="brand" href="#"><img src="img/icon.png" alt=""><span class="nm">Atlas &amp; Astro</span></a></div>
     <div class="langs" role="group" aria-label="Language">
       <button data-set="en">EN</button><button data-set="uk">UA</button><button data-set="pl">PL</button>
     </div>
@@ -103,7 +124,7 @@
       <span data-l="uk">Android · незабаром у Google Play</span>
       <span data-l="pl">Android · wkrótce w Google Play</span>
     </p>
-    <img class="banner" src="img/banner.png" alt="Earth, Saturn and Mars — Atlas & Astro">
+    <img class="banner" src="img/banner.jpg" alt="Earth, Saturn and Mars — Atlas & Astro">
   </section>
 
   <section id="features">
@@ -225,17 +246,20 @@
           2 · <span data-l="en">Testing link</span><span data-l="uk">Посилання на тест</span><span data-l="pl">Link do testów</span>
         </a>
       </div>
+      <p class="note" style="margin:14px 0 0"><span data-l="en">Questions about testing? Ask in our <a href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener">Discord</a>.</span><span data-l="uk">Питання щодо тестування? Пиши в наш <a href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener">Discord</a>.</span><span data-l="pl">Pytania o testy? Napisz na naszym <a href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener">Discordzie</a>.</span></p>
     </div>
+  </section>
+
+  <section id="community">
+    <h2><span data-l="en">Join the community</span><span data-l="uk">Долучайся до спільноти</span><span data-l="pl">Dołącz do społeczności</span></h2>
+    <p class="note" style="margin:-6px 0 14px"><span data-l="en">Prefer Discord? You can also sign up for testing there — just say hi in the server.</span><span data-l="uk">Зручніше в Discord? Там теж можна записатися в тестувальники — просто напиши на сервері.</span><span data-l="pl">Wolisz Discord? Tam też możesz zapisać się do testów — po prostu napisz na serwerze.</span></p>
+    <div class="social"><a class="soc dc" href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#5865f2"/><path d="M11 14h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4h-4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="16" cy="20.5" r="1.7" fill="#5865f2"/><circle cx="24" cy="20.5" r="1.7" fill="#5865f2"/></svg><span><b>Discord</b><small><span data-l="en">Chat, feedback, find other testers</span><span data-l="uk">Спілкування, відгуки, інші тестувальники</span><span data-l="pl">Rozmowy, opinie, inni testerzy</span></small></span></a><a class="soc yt" href="https://www.youtube.com/@PlayAtlasAndAstro" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#e53935"/><path d="M16 13l12 7-12 7z" fill="#fff"/></svg><span><b>YouTube</b><small><span data-l="en">Devlogs, trailers and shorts</span><span data-l="uk">Девлоги, трейлери й шортси</span><span data-l="pl">Devlogi, zwiastuny i shorty</span></small></span></a><a class="soc tt" href="https://www.tiktok.com/@playatlasandastro" target="_blank" rel="noopener"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#111"/><path d="M22 11v13.5a4 4 0 1 1-4-4" fill="none" stroke="#5fd6d0" stroke-width="3" stroke-linecap="round"/><path d="M22 11c.5 3 2.5 5 5.5 5.3" fill="none" stroke="#ff4f7b" stroke-width="3" stroke-linecap="round"/></svg><span><b>TikTok</b><small><span data-l="en">Quick quizzes and game clips</span><span data-l="uk">Швидкі вікторини й кліпи з гри</span><span data-l="pl">Szybkie quizy i klipy z gry</span></small></span></a></div>
   </section>
 
   <section id="contact">
     <h2><span data-l="en">Contact</span><span data-l="uk">Контакт</span><span data-l="pl">Kontakt</span></h2>
-    <p>
-      <span data-l="en">Questions, bugs or ideas? Write to</span>
-      <span data-l="uk">Питання, помилки чи ідеї? Пиши на</span>
-      <span data-l="pl">Pytania, błędy lub pomysły? Napisz na</span>
-      <a href="mailto:ideolith@gmail.com">ideolith@gmail.com</a>
-    </p>
+    <p><span data-l="en">Questions, bugs or ideas? Write to us by email or on Discord.</span><span data-l="uk">Питання, помилки чи ідеї? Пиши на пошту або в Discord.</span><span data-l="pl">Pytania, błędy lub pomysły? Napisz mailem lub na Discordzie.</span></p>
+    <div class="mailbox"><div class="addr"><code>ideolith@gmail.com</code><button type="button" class="copy" data-copy="ideolith@gmail.com"><span data-l="en">Copy</span><span data-l="uk">Копіювати</span><span data-l="pl">Kopiuj</span></button></div><a class="btn ghost" href="mailto:ideolith@gmail.com" target="_top"><span data-l="en">Open mail app</span><span data-l="uk">Відкрити пошту</span><span data-l="pl">Otwórz pocztę</span></a><a class="btn ghost" href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener"><span data-l="en">Message on Discord</span><span data-l="uk">Написати в Discord</span><span data-l="pl">Napisz na Discordzie</span></a></div>
   </section>
 
 </main>
@@ -245,6 +269,9 @@
     <div class="links">
       <a href="privacy.html"><span data-l="en">Privacy Policy</span><span data-l="uk">Політика конфіденційності</span><span data-l="pl">Polityka prywatności</span></a>
       <a href="terms.html"><span data-l="en">Terms of Use</span><span data-l="uk">Умови використання</span><span data-l="pl">Warunki korzystania</span></a>
+      <a href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener">Discord</a>
+      <a href="https://www.youtube.com/@PlayAtlasAndAstro" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@playatlasandastro" target="_blank" rel="noopener">TikTok</a>
       <a href="privacy.html#delete"><span data-l="en">Delete my data</span><span data-l="uk">Видалити мої дані</span><span data-l="pl">Usuń moje dane</span></a>
     </div>
     © 2026 Ideolith · Volodymyr Turko ·
@@ -276,6 +303,26 @@
   });
   set(pick());
 })();
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var text = b.getAttribute('data-copy');
+  function done() {
+    b.classList.add('ok');
+    var keep = b.innerHTML;
+    b.textContent = '\u2713';
+    setTimeout(function () { b.classList.remove('ok'); b.innerHTML = keep; }, 1600);
+  }
+  function fallback() {
+    var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+    t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(t);
+    if (ok) done(); else { var c = b.parentNode.querySelector('code'); if (c) { var r = document.createRange(); r.selectNodeContents(c); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } }
+  }
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
+});
 </script>
 </body>
 </html>
