@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas &amp; Astro — join the room</title>
+<meta name="description" content="An invitation to a room in Atlas & Astro — a geography and astronomy quiz with a real 3D globe and 3D planets.">
+<meta property="og:title" content="Atlas &amp; Astro — play with a friend">
+<meta property="og:description" content="Your friend invites you to a room in Atlas & Astro: countries, capitals, planets and moons on a 3D globe.">
+<meta property="og:image" content="img/banner.jpg">
+<link rel="icon" type="image/png" href="img/icon.png">
+<style>
+  :root { --bg:#0b1426; --card:#13213b; --line:#22324f; --text:#e9eef7; --muted:#a9b6cc;
+          --gold:#f2bf40; --green:#5cbd73; --blue:#5c9ee6; --purple:#9e7adb; --link:#8fc1ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--link); }
+  .wrap { max-width:720px; margin:0 auto; padding:0 16px; }
+  .bar { position:sticky; top:0; z-index:5; background:rgba(11,20,38,.92); backdrop-filter:blur(6px);
+         border-bottom:1px solid var(--line); }
+  .bar .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:700; }
+  .brand img { width:28px; height:28px; border-radius:7px; }
+  .langs { display:flex; gap:4px; }
+  .langs button { background:transparent; border:1px solid var(--line); color:var(--muted); border-radius:8px;
+                  padding:5px 9px; font:600 13px/1 system-ui,sans-serif; cursor:pointer; }
+  .langs button[aria-pressed="true"] { border-color:var(--gold); color:var(--gold); }
+  [data-l] { display:none; }
+  html[lang="en"] [data-l="en"], html[lang="uk"] [data-l="uk"], html[lang="pl"] [data-l="pl"] { display:revert; }
+  main { padding:28px 0 48px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:19px; margin:0 0 10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin:0 0 18px; }
+  .icon { width:72px; height:72px; border-radius:18px; display:block; margin:0 auto 14px; }
+  .code { font:700 34px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:4px;
+          color:var(--gold); text-align:center; margin:10px 0 4px; word-break:break-all; }
+  .cta { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:12px; font-weight:600; text-decoration:none;
+         border:0; font-size:16px; cursor:pointer; font-family:inherit; }
+  .btn.primary { background:var(--gold); color:#1a1300; }
+  .btn.ghost { border:1px solid #33476b; color:var(--text); background:transparent; }
+  .btn.ghost:hover { border-color:var(--gold); }
+  .btn.ok { background:var(--green); color:#07210d; }
+  ol { margin:0; padding-left:20px; color:#d3dceb; }
+  li { margin:6px 0; }
+  .note { color:var(--muted); font-size:14px; }
+  .wait { display:inline-block; margin-top:4px; color:var(--gold); font-size:14px; }
+  .steps { border-top:1px solid var(--line); margin-top:4px; padding-top:16px; }
+  footer { border-top:1px solid var(--line); padding:18px 0; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" alt=""><span>Atlas &amp; Astro</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-set="en">EN</button><button data-set="uk">UA</button><button data-set="pl">PL</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <img class="icon" src="img/icon.png" alt="Atlas &amp; Astro">
+
+  <!-- the room, when the link carries a code -->
+  <section class="card" id="room" hidden>
+    <h1>
+      <span data-l="en">A friend invites you to play</span>
+      <span data-l="uk">Друг запрошує тебе зіграти</span>
+      <span data-l="pl">Znajomy zaprasza cię do gry</span>
+    </h1>
+    <p class="note">
+      <span data-l="en">Atlas &amp; Astro — countries, capitals, planets and moons on a real 3D globe. The room code:</span>
+      <span data-l="uk">Atlas &amp; Astro — країни, столиці, планети й супутники на справжньому 3D-глобусі. Код кімнати:</span>
+      <span data-l="pl">Atlas &amp; Astro — kraje, stolice, planety i księżyce na prawdziwym globusie 3D. Kod pokoju:</span>
+    </p>
+    <div class="code" id="code">—</div>
+    <div class="cta">
+      <a class="btn primary" id="open" href="#">
+        <span data-l="en">Open the game</span>
+        <span data-l="uk">Відкрити гру</span>
+        <span data-l="pl">Otwórz grę</span>
+      </a>
+      <button class="btn ghost" id="copy">
+        <span data-l="en">Copy the code</span>
+        <span data-l="uk">Скопіювати код</span>
+        <span data-l="pl">Skopiuj kod</span>
+      </button>
+    </div>
+    <p class="note" style="margin:14px 0 0">
+      <span data-l="en">If the game does not open by itself: start it, choose <b>Play with friends → Online → Join by code</b> and paste the code.</span>
+      <span data-l="uk">Якщо гра не відкрилась сама: запусти її, вибери <b>Грати з друзями → Онлайн → Зайти за кодом</b> і встав код.</span>
+      <span data-l="pl">Jeśli gra nie otworzy się sama: uruchom ją, wybierz <b>Graj ze znajomymi → Online → Dołącz kodem</b> i wklej kod.</span>
+    </p>
+  </section>
+
+  <!-- how to get the game: during the closed test everyone needs the tester group -->
+  <section class="card">
+    <h2 id="nogame">
+      <span data-l="en">Do not have the game yet?</span>
+      <span data-l="uk">Гри ще немає?</span>
+      <span data-l="pl">Nie masz jeszcze gry?</span>
+    </h2>
+    <p>
+      <span data-l="en">The game is in closed testing on Google Play, so it is not found by searching: a tester gets it in three steps. It takes about two minutes.</span>
+      <span data-l="uk">Гра зараз у закритому тестуванні в Google Play, тому пошуком її не знайти: тестувальник отримує її за три кроки. Це близько двох хвилин.</span>
+      <span data-l="pl">Gra jest w zamkniętych testach w Google Play, więc nie znajdziesz jej w wyszukiwarce: tester dostaje ją w trzech krokach. To około dwóch minut.</span>
+    </p>
+    <ol>
+      <li>
+        <span data-l="en">Join the Google group with the Google account you use on your Android phone.</span>
+        <span data-l="uk">Приєднайся до групи Google тим обліковим записом Google, який стоїть на твоєму телефоні з Android.</span>
+        <span data-l="pl">Dołącz do grupy Google z konta Google, którego używasz na telefonie z Androidem.</span>
+        <br>
+        <span class="wait">
+          <span data-l="en">⏳ Then wait 15–20 minutes — only after that the testing link and the download start working.</span>
+          <span data-l="uk">⏳ Потім зачекай 15–20 хвилин — лише тоді посилання на тест і завантаження почнуть працювати.</span>
+          <span data-l="pl">⏳ Potem odczekaj 15–20 minut — dopiero wtedy link do testów i pobieranie zaczną działać.</span>
+        </span>
+      </li>
+      <li>
+        <span data-l="en">Open the testing link and press <b>Become a tester</b>.</span>
+        <span data-l="uk">Відкрий посилання на тест і натисни <b>Стати тестувальником</b>.</span>
+        <span data-l="pl">Otwórz link do testów i kliknij <b>Zostań testerem</b>.</span>
+      </li>
+      <li>
+        <span data-l="en">Install the game from Google Play, then come back to this page and press <b>Open the game</b>.</span>
+        <span data-l="uk">Встанови гру з Google Play, потім вернись на цю сторінку й натисни <b>Відкрити гру</b>.</span>
+        <span data-l="pl">Zainstaluj grę z Google Play, potem wróć na tę stronę i kliknij <b>Otwórz grę</b>.</span>
+      </li>
+    </ol>
+    <div class="cta">
+      <a class="btn primary" href="https://groups.google.com/g/atlas-astro-testers" target="_blank" rel="noopener">
+        1 · <span data-l="en">Join the group</span><span data-l="uk">Приєднатися до групи</span><span data-l="pl">Dołącz do grupy</span>
+      </a>
+      <a class="btn ghost" href="https://play.google.com/apps/testing/com.volodymyr.atlasastro" target="_blank" rel="noopener">
+        2 · <span data-l="en">Testing link</span><span data-l="uk">Посилання на тест</span><span data-l="pl">Link do testów</span>
+      </a>
+    </div>
+    <p class="note steps" style="margin-top:16px">
+      <span data-l="en">More about the game and the pictures: <a href="./">the main page</a>. Questions about testing? Ask in our <a href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener">Discord</a>.</span>
+      <span data-l="uk">Більше про гру та знімки: <a href="./">головна сторінка</a>. Питання щодо тестування? Пиши в наш <a href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener">Discord</a>.</span>
+      <span data-l="pl">Więcej o grze i zrzuty: <a href="./">strona główna</a>. Pytania o testy? Napisz na naszym <a href="https://discord.gg/8em9pJnbB" target="_blank" rel="noopener">Discordzie</a>.</span>
+    </p>
+  </section>
+
+  <p class="note" id="nocode" hidden>
+    <span data-l="en">This link carries no room code. Ask your friend for the code and type it in the game: <b>Play with friends → Online → Join by code</b>.</span>
+    <span data-l="uk">У цьому посиланні немає коду кімнати. Попроси в друга код і введи його в грі: <b>Грати з друзями → Онлайн → Зайти за кодом</b>.</span>
+    <span data-l="pl">Ten link nie zawiera kodu pokoju. Poproś znajomego o kod i wpisz go w grze: <b>Graj ze znajomymi → Online → Dołącz kodem</b>.</span>
+  </p>
+
+</main>
+
+<footer class="wrap">© Atlas &amp; Astro</footer>
+
+<script>
+// Language: the same choice as the main page (aa_lang), so a visitor keeps their language.
+(function () {
+  var supported = ["en", "uk", "pl"];
+  function pick() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (supported.indexOf(q) >= 0) return q;
+    try { var s = localStorage.getItem("aa_lang"); if (supported.indexOf(s) >= 0) return s; } catch (e) {}
+    var n = (navigator.language || "en").slice(0, 2).toLowerCase();
+    return supported.indexOf(n) >= 0 ? n : "en";
+  }
+  function set(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll(".langs button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.set === l ? "true" : "false");
+    });
+    try { localStorage.setItem("aa_lang", l); } catch (e) {}
+  }
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { set(b.dataset.set); });
+  });
+  set(pick());
+})();
+
+// The room code and the link into the game.
+(function () {
+  // The alphabet of Unity lobby codes, and the look-alikes a person may type instead (0/O → Q, 1/I → L).
+  var ALPHABET = "6789BCDFGHJKLMNPQRTW";
+  function clean(raw) {
+    if (!raw) return null;
+    var out = "";
+    for (var i = 0; i < raw.length; i++) {
+      var c = raw.charAt(i).toUpperCase();
+      if (c === " " || c === "-" || c === "_") continue;
+      if (c === "0" || c === "O") c = "Q";
+      if (c === "1" || c === "I") c = "L";
+      if (ALPHABET.indexOf(c) < 0) return null;
+      out += c;
+    }
+    return out.length === 6 ? out : null;
+  }
+
+  var code = clean(new URLSearchParams(location.search).get("c"));
+  var room = document.getElementById("room"), nocode = document.getElementById("nocode");
+  if (!code) { nocode.hidden = false; return; }
+
+  room.hidden = false;
+  document.getElementById("code").textContent = code.slice(0, 3) + "-" + code.slice(3);
+
+  // Android opens the game itself; a phone without the game comes back here, to the steps below.
+  var bounced = location.hash === "#nogame";
+  var fallback = location.href.split("#")[0] + "#nogame";
+  var intent = "intent://join?c=" + code + "#Intent;scheme=atlasastro;package=com.volodymyr.atlasastro;"
+             + "S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
+  var android = /Android/i.test(navigator.userAgent);
+  var open = document.getElementById("open");
+  open.href = android ? intent : "atlasastro://join?c=" + code;
+
+  // One quiet try on Android, and only the first time: after a bounce back (#nogame) the game is not
+  // installed, so trying again would send the phone round the same circle for ever.
+  if (android && !bounced) { try { location.href = intent; } catch (e) {} }
+
+  var copy = document.getElementById("copy");
+  copy.addEventListener("click", function () {
+    var text = code.slice(0, 3) + "-" + code.slice(3);
+    function done() {
+      copy.classList.add("ok");
+      setTimeout(function () { copy.classList.remove("ok"); }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var a = document.createElement("textarea");
+      a.value = text; document.body.appendChild(a); a.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(a); done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
