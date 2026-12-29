@@ -301,5 +301,17 @@ document.addEventListener('click', function (e) {
   try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
 });
 </script>
+<script>
+// Dec 29 2026: where the visitor came from goes on to Google Play as UTM (Play Console, acquisition reports):
+// ?from=share (a message shared from the game) or site (this page) — utm_source; no personal data.
+(function () {
+  var f = (new URLSearchParams(location.search).get("from") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+  var src = f || "site", medium = f ? "social" : "website";
+  document.querySelectorAll('a[href^="https://play.google.com/store/apps/details?id=com.volodymyr.atlasastro"]').forEach(function (a) {
+    if (a.href.indexOf("utm_source=") >= 0) return;
+    a.href += "&utm_source=" + encodeURIComponent(src) + "&utm_medium=" + medium + "&utm_campaign=atlas_site";
+  });
+})();
+</script>
 </body>
 </html>
